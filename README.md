@@ -195,13 +195,10 @@ Created By: **Gustavo Gianeli(𝕿𝖍𝖊 S𝖊𝖛𝖊𝖓𝖙𝖍)**"
 
 ---
 
-🛡️ Developer Profile (Red Team Focus)
 
 **Project Focus:** Shell Automation for Arch Linux Maintenance and Auditing.
 
 **Author:** Gustavo Gianeli (The Seventh)
-
-**Education:** Computer Science Student (Linux enthusiast & tinkerer)
 
 
 **⚠️ ​Language & Transparency Log: This documentation was originally created by me in Portuguese. Since I am a Computer Science student and currently an English beginner, about 80% of this README was translated and verified with AI assistance, then fully reviewed and adjusted by myself. Using technology every day to reach a global audience !⚠️**
