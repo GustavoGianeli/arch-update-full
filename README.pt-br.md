@@ -14,22 +14,24 @@
 bugs fixes!
 
 Destaques da nova versão do protocolo de automação:
- **Suporte Multilíngue Nativo e Automático (`PT-BR`, `EN-US`, `ES-ES`):**
+
+* **Suporte Multilíngue Nativo e Automático (`PT-BR`, `EN-US`, `ES-ES`):**
   * Detecção automática do idioma do sistema operacional (`LC_ALL`, `LANGUAGE`, `LC_MESSAGES`, `LANG`, além de leitura direta de `locale.conf` no Sentinela), com fallback inteligente para inglês.
   * Fim das linhas duplicadas `[LANG: PT-BR]` / `[LANG: EN-US]` — agora o terminal exibe apenas o seu idioma de forma limpa.
 
- **Barras de Progresso em Tempo Real (Zero sensação de congelamento):**
+* **Barras de Progresso em Tempo Real (Zero sensação de congelamento):**
   * **Otimização de Espelhos (Reflector):** barra ao vivo (`0%` a `100%`) acompanhando cada espelho testado, seguida do ranking com latência real em `ms` (via ICMP ping com fallback TCP via `curl`).
   * **Sincronização do Pacman:** acompanhamento em 4 etapas claras desde a verificação de trava até a conclusão.
   * **Auditoria de Integridade (`pacman -Qkk`):** barra de progresso fluida de `0%` a `100%` com contador `(atual/total)` e exibição em tempo real do pacote que está sendo verificado.
- 
- **Transparência Total na Limpeza de Órfãos e Cache:**
+
+* **Transparência Total na Limpeza de Órfãos e Cache:**
   * **Pacotes Órfãos:** prévia detalhada antes da remoção usando `pacman -Rs --print`, separando os órfãos diretos das dependências que saem em cascata, com nome, versão e contagem total.
   * **Cache de Pacotes (`paccache`):** exibe o tamanho ocupado antes e depois da limpeza (`du -sh`) e lista exatamente quais pacotes antigos serão removidos.
- 
- **Identidade Visual Renovada:**
+
+* **Identidade Visual Renovada:**
   * Novo ícone oficial da v4.3 mais limpo e minimalista.
   * Caixas e separadores alinhados em Bash puro sem subshells desnecessários.
+
 ---
 
 **💡 Observação para Atualizações**
