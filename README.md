@@ -1,6 +1,6 @@
  <img src="https://flagcdn.com/16x12/us.png" alt="US">  [English (US)](README.md) | <img src="https://flagcdn.com/16x12/br.png" alt="BR">   [Português (BR)](README.pt-br.md)
 ---
-***🛡️ Arch Update Full (Sentinel Protocol)🔄*** **Version 4.1**
+***🛡️ Arch Update Full (Sentinel Protocol)🔄*** **Version 4.3**
 <img width="1280" height="832" alt="arch-update-full-banner-preview" src="https://github.com/user-attachments/assets/068fea95-7df6-42c4-8392-85c284138d97" />
 ---
 
@@ -10,11 +10,27 @@
 Smart synchronization across Pacman, AUR, Flatpaks, and Snaps, paired with real-time integrity auditing. Absolute automation that packs everything you need for updates and routine maintenance (orphan packages and cache purging), while keeping the ultimate control firmly in your hands.**
 
 ---
-**🚀 What's New: Arch Update Full v: 4.1**
+**🚀 What's New: Arch Update Full v: 4.3**
 
 Highlights of the new automation protocol version:
 
 bugs fixe!
+
+* **Native & Automatic Multilingual Support (`PT-BR`, `EN-US`, `ES-ES`):**
+  * Automatically detects the operating system's locale (`LC_ALL`, `LANGUAGE`, `LC_MESSAGES`, `LANG`, plus direct `locale.conf` parsing in the Sentinel daemon), with smart fallback to English.
+  * Eliminates duplicate `[LANG: PT-BR]` / `[LANG: EN-US]` lines — the terminal now cleanly displays only your active language.
+* **Real-Time Progress Bars (No more "frozen terminal" guesswork):**
+  * **Mirror Optimization (Reflector):** Live progress bar (`0%` to `100%`) tracking each tested mirror, followed by a ranked list showing real latency in `ms` (via ICMP ping with TCP fallback via `curl`).
+  * **Pacman Synchronization:** Clear 4-stage tracking from lock verification to completion.
+  * **System Integrity Audit (`pacman -Qkk`):** Smooth `0%` to `100%` progress bar with `(current/total)` package counters and live display of the package currently being checked.
+* **Full Transparency in Orphan & Cache Cleanup:**
+  * **Orphaned Packages:** Detailed preview before removal using `pacman -Rs --print`, separating direct orphans from cascading unused dependencies, complete with package names, versions, and total count.
+  * **Package Cache (`paccache`):** Displays disk usage before and after cleanup (`du -sh`) and lists the exact outdated packages queued for removal.
+* **Refreshed Visual Identity:**
+  * New, cleaner minimalist official icon for v4.3.
+  * Pure-Bash boxes and dividers aligned without unnecessary subshells.
+
+---
 
 **💡 Post-Update Note**
 After updating the package via AUR/pacman, run the main script once in your terminal to complete the automatic Sentinel migration or open app desktop.
@@ -47,15 +63,6 @@ Alongside yay and paru, the script now features complete native integration for 
 **📰 Integrated Arch Linux News:**
 Now you can read the latest official Arch Linux news directly through the terminal inside arch-update-full, ensuring you know about manual interventions before updating.
 
-**🌐 Interactive Mirrorlist Reflector:**
-Mirrorlist optimization via reflector has been improved: now the system explicitly asks if you want to optimize mirrors in the session, giving total network control to the user.
-
-**🎨 Polished Terminal UI/UX & Preparation for Automatic Language Detection:**
-Clean, modern, and minimalist CLI interface, using a Neon tone palette for maximum legibility.
-**The codebase has been structured to support automatic system language detection in future updates, displaying the terminal directly in PT-BR or EN-US.**
-
-**🌐 Temporary Bilingual Support: Ongoing Multi-Language Support: Initial code restructuring to automatically detect the host system language. Roadmap Languages: Groundwork laid to automatically handle PT-BR (Portuguese), EN-US (English), and ES-ES (Spanish)..**
-
 ✅ **ShellCheck Certified: 100% validated code**. Zero syntax and logic errors, ensuring maximum stability in Bash.
 
 ---
@@ -82,7 +89,7 @@ pikaur -S arch-update-full
 
 ---
 # **Protocol Architecture (Core Functions)**
-**🛡️ Arch Update Full: Sentinel Protocol (V:4.1)**
+**🛡️ Arch Update Full: Sentinel Protocol (V:4.3)**
 
 arch-update-full has evolved from a simple script into an autonomous maintenance ecosystem. It now executes a rigorous sequence of 16 intelligence and integrity layers, ensuring your Arch Linux remains at the absolute cutting edge of performance and security:
 
@@ -130,9 +137,9 @@ The protocol manages two independent log streams:
 **Smart Notifications**
 
 ---
-<img width="533" height="178" alt="imagem aviso de kernel" src="https://github.com/user-attachments/assets/d369f36f-07f2-4141-93bd-32cb3176c5eb" />
 
-<img width="543" height="167" alt="notificação final" src="https://github.com/user-attachments/assets/1b713c33-53a5-4a48-8021-08fff8226f4c" />
+<img width="533" height="205" alt="novanotificação" src="https://github.com/user-attachments/assets/6e6c81ab-ea9e-4f29-ae3e-13d549d2ff06" />
+<img width="438" height="156" alt="novanotificação2" src="https://github.com/user-attachments/assets/ac1a28f9-8c73-426a-9686-d4729b21954c" />
 
 ---
 **Real-time desktop alerts regarding the availability of new updates and immediate confirmation upon completing the maintenance protocol.**
@@ -150,20 +157,22 @@ The protocol manages two independent log streams:
 ### **⚡ Sentinel Protocol in Action :**
 ---
 
-<img width="1043" height="747" alt="1 Imagem colada" src="https://github.com/user-attachments/assets/2afd7c6f-ad3a-45a7-8108-1bf09e0a62e1" />
-<img width="1043" height="747" alt="2" src="https://github.com/user-attachments/assets/22ac9771-ad8d-4ec4-a234-f881acf88cd0" />
-<img width="1043" height="747" alt="3" src="https://github.com/user-attachments/assets/ad09be6f-ac75-4878-8d65-6dbe56ad9e38" />
-<img width="1043" height="747" alt="4" src="https://github.com/user-attachments/assets/4112b789-5f43-4aa7-a6d8-70888b207215" />
-<img width="1043" height="747" alt="5" src="https://github.com/user-attachments/assets/838a363f-821e-4c3a-a10b-f715c9ee2ec6" />
-<img width="1069" height="763" alt="6" src="https://github.com/user-attachments/assets/d5c2b3e3-d1b9-440c-be0d-504d6598e4d9" />
-<img width="1069" height="763" alt="7" src="https://github.com/user-attachments/assets/f6632b02-e6a0-4ed3-b1e3-1214923c6988" />
-<img width="1090" height="829" alt="8" src="https://github.com/user-attachments/assets/4909b37f-37ba-41fa-b725-e21c0529fd60" />
+<img width="1146" height="829" alt="1" src="https://github.com/user-attachments/assets/464d51ef-32a8-468f-b146-3df045eed4cb" />
+<img width="1146" height="829" alt="2" src="https://github.com/user-attachments/assets/afae8c0e-14d1-42b2-85ce-927908c1c278" />
+<img width="1146" height="829" alt="3" src="https://github.com/user-attachments/assets/89507e40-e01a-42b3-a555-a8c7d9e0c245" />
+<img width="1146" height="829" alt="4" src="https://github.com/user-attachments/assets/e63f1226-98d9-48a4-92e0-1a496df657b7" />
+<img width="1146" height="829" alt="5" src="https://github.com/user-attachments/assets/8361283c-cd5c-4b50-98ab-7ede2a0ca53f" />
+<img width="1146" height="829" alt="6" src="https://github.com/user-attachments/assets/98b87b58-cc38-4bcc-ad40-3b951dee0c26" />
+<img width="1146" height="829" alt="7" src="https://github.com/user-attachments/assets/e9adb70d-2b2b-497a-a897-edf46e1c403e" />
+<img width="1146" height="829" alt="8" src="https://github.com/user-attachments/assets/534515eb-9949-4f32-931d-7bf6b2b7a46f" />
+<img width="1146" height="829" alt="9" src="https://github.com/user-attachments/assets/eb46333f-8b17-4143-9bf8-1124f84446e4" />
 
-https://github.com/user-attachments/assets/8bcd3684-fc2b-434e-99e4-f68bb230f08a
+https://github.com/user-attachments/assets/024229fd-41d5-4d78-8261-c39925fecca3
 
 ### **🚀 System Menu**
 ---
-<img width="512" height="512" alt="novalogoarchupdatefullv39" src="https://github.com/user-attachments/assets/ff0b5bf6-a321-43ba-8605-59120d781b0e" />
+
+<img width="1024" height="1024" alt="arch nova" src="https://github.com/user-attachments/assets/2e10924d-d20f-43fe-a841-0e27ce2c2571" />
 
 
 ### **📁 Log File Location: /home/$USER/.** (~/.logs_arch_update_full/  &  ~/.logs_sentinel_check/)
