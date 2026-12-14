@@ -19,13 +19,16 @@ bugs fixe!
 * **Native & Automatic Multilingual Support (`PT-BR`, `EN-US`, `ES-ES`):**
   * Automatically detects the operating system's locale (`LC_ALL`, `LANGUAGE`, `LC_MESSAGES`, `LANG`, plus direct `locale.conf` parsing in the Sentinel daemon), with smart fallback to English.
   * Eliminates duplicate `[LANG: PT-BR]` / `[LANG: EN-US]` lines — the terminal now cleanly displays only your active language.
+
 * **Real-Time Progress Bars (No more "frozen terminal" guesswork):**
   * **Mirror Optimization (Reflector):** Live progress bar (`0%` to `100%`) tracking each tested mirror, followed by a ranked list showing real latency in `ms` (via ICMP ping with TCP fallback via `curl`).
   * **Pacman Synchronization:** Clear 4-stage tracking from lock verification to completion.
   * **System Integrity Audit (`pacman -Qkk`):** Smooth `0%` to `100%` progress bar with `(current/total)` package counters and live display of the package currently being checked.
+
 * **Full Transparency in Orphan & Cache Cleanup:**
   * **Orphaned Packages:** Detailed preview before removal using `pacman -Rs --print`, separating direct orphans from cascading unused dependencies, complete with package names, versions, and total count.
   * **Package Cache (`paccache`):** Displays disk usage before and after cleanup (`du -sh`) and lists the exact outdated packages queued for removal.
+
 * **Refreshed Visual Identity:**
   * New, cleaner minimalist official icon for v4.3.
   * Pure-Bash boxes and dividers aligned without unnecessary subshells.
