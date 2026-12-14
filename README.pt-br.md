@@ -1,6 +1,6 @@
  <img src="https://flagcdn.com/16x12/us.png" alt="US">  [English (US)](README.md) | <img src="https://flagcdn.com/16x12/br.png" alt="BR">  [Português (BR)](README.pt-br.md)
 ---
-***🛡️ Arch Update Full (Protocolo Sentinela)🔄*** **Versão 4.1**
+***🛡️ Arch Update Full (Protocolo Sentinela)🔄*** **Versão 4.3**
 <img width="1280" height="832" alt="arch-update-full-banner-preview" src="https://github.com/user-attachments/assets/8fe816a2-9500-491d-bec1-262f31123b9d" />
 ---
 
@@ -9,11 +9,28 @@
 **Arch-Update-Full: O Protocolo de Elite para Gestão de Atualizações do Arch Linux. Sincronização inteligente de Pacman, AUR e Flatpaks e Snaps,  com auditoria de integridade em tempo real. Automação absoluta, incluído tudo que é preciso para atualização e manutenções de rotina( pacote órfãos e cache) mas ainda mantendo o controle nas suas mãos.**
 
 ---
-**🚀 Arch Update Full — Release v4.1**
+**🚀 Arch Update Full — Release v4.3**
 
 bugs fixes!
 
 Destaques da nova versão do protocolo de automação:
+ **Suporte Multilíngue Nativo e Automático (`PT-BR`, `EN-US`, `ES-ES`):**
+  * Detecção automática do idioma do sistema operacional (`LC_ALL`, `LANGUAGE`, `LC_MESSAGES`, `LANG`, além de leitura direta de `locale.conf` no Sentinela), com fallback inteligente para inglês.
+  * Fim das linhas duplicadas `[LANG: PT-BR]` / `[LANG: EN-US]` — agora o terminal exibe apenas o seu idioma de forma limpa.
+
+ **Barras de Progresso em Tempo Real (Zero sensação de congelamento):**
+  * **Otimização de Espelhos (Reflector):** barra ao vivo (`0%` a `100%`) acompanhando cada espelho testado, seguida do ranking com latência real em `ms` (via ICMP ping com fallback TCP via `curl`).
+  * **Sincronização do Pacman:** acompanhamento em 4 etapas claras desde a verificação de trava até a conclusão.
+  * **Auditoria de Integridade (`pacman -Qkk`):** barra de progresso fluida de `0%` a `100%` com contador `(atual/total)` e exibição em tempo real do pacote que está sendo verificado.
+ 
+ **Transparência Total na Limpeza de Órfãos e Cache:**
+  * **Pacotes Órfãos:** prévia detalhada antes da remoção usando `pacman -Rs --print`, separando os órfãos diretos das dependências que saem em cascata, com nome, versão e contagem total.
+  * **Cache de Pacotes (`paccache`):** exibe o tamanho ocupado antes e depois da limpeza (`du -sh`) e lista exatamente quais pacotes antigos serão removidos.
+ 
+ **Identidade Visual Renovada:**
+  * Novo ícone oficial da v4.3 mais limpo e minimalista.
+  * Caixas e separadores alinhados em Bash puro sem subshells desnecessários.
+---
 
 **💡 Observação para Atualizações**
 **Após atualizar o pacote pelo AUR/pacman, execute o programa principal uma vez no terminal para que a migração automática do serviço Sentinela seja concluída ou abra o App desktop**
@@ -49,15 +66,6 @@ Além do yay e paru, agora o script conta com integração completa e nativa par
 **📰 Arch Linux News Integrado:**
 Agora você pode ler a última notícias oficiais do Arch Linux diretamente pelo terminal dentro do arch-update-full, garantindo que você saiba de intervenções manuais antes de atualizar.
 
-**🌐 Refletor de Espelhos Interativo:**
-A otimização de mirrors via reflector foi aprimorada: agora o sistema pergunta explicitamente se você deseja otimizar os espelhos na sessão, dando total controle da rede ao usuário.
-
-**🎨 UI/UX Terminal Renovada & Preparação para detecção automática do idioma:**
-Interface CLI limpa, moderna e minimalista, utilizando paleta em tons Neon para máxima legibilidade.
-**O código base foi estruturado para suportar detecção automática do idioma do sistema em atualizações futuras, exibindo o terminal diretamente em PT-BR ou EN-US.**
-
-**🌐 Suporte Multi-Idioma em Andamento: Início da reestruturação do código para identificar automaticamente a linguagem padrão do sistema operacional. Linguagens Suportadas no Roadmap: Estruturação inicial para suporte a PT-BR (Português), EN-US (Inglês) e ES-ES (Espanhol)..**
-
 ✅ **Certificação ShellCheck: Código 100% validado**. Zero erros de sintaxe e lógica, garantindo estabilidade máxima no Bash.
 
 ---
@@ -85,7 +93,7 @@ pikaur -S arch-update-full
 ---
 # **Arquitetura do Protocolo (Core Functions):**
 
-**🛡️ Arch Update Full: Sentinel Protocol (v4.1)**
+**🛡️ Arch Update Full: Sentinel Protocol (v4.3)**
 
 O arch-update-full evoluiu de um simples script para um ecossistema de manutenção autônomo. Agora, ele executa uma sequência rigorosa de 16 camadas de integridade e inteligência, garantindo que o seu Arch Linux esteja sempre na vanguarda da performance e segurança:
 
@@ -131,10 +139,12 @@ O protocolo mantém dois fluxos de logs independentes:
 ---
 **Notificações Inteligentes**
 
----
-<img width="533" height="178" alt="imagem aviso de kernel" src="https://github.com/user-attachments/assets/2b922164-af33-4afc-92bd-3b8a02656f6d" />
+<img width="533" height="205" alt="novanotificação" src="https://github.com/user-attachments/assets/4e157ec2-dc43-4a3d-bc49-8e90c52c39a5" />
 
-<img width="543" height="167" alt="notificação final" src="https://github.com/user-attachments/assets/472f8e81-ecaf-4f12-b440-569f5af8035d" />
+<img width="438" height="156" alt="novanotificação2" src="https://github.com/user-attachments/assets/cfb32734-3294-4219-8e6d-3eec6d920ff3" />
+
+---
+
 
 ---
 **Alertas desktop em tempo real sobre a disponibilidade de novas atualizações e a confirmação imediata ao concluir o protocolo de manutenção.**
@@ -152,20 +162,22 @@ O protocolo mantém dois fluxos de logs independentes:
  **⚡ Protocolo Sentinela em Ação:** 
 ---
 
-<img width="1043" height="747" alt="1 Imagem colada" src="https://github.com/user-attachments/assets/df6ae414-718d-47ee-b334-dc2d21dd03b6" />
-<img width="1043" height="747" alt="2" src="https://github.com/user-attachments/assets/e9038c8c-297e-4ad9-b90f-f00ed143e451" />
-<img width="1043" height="747" alt="3" src="https://github.com/user-attachments/assets/7a6f3728-d329-476c-b783-dbaf0a26f211" />
-<img width="1043" height="747" alt="4" src="https://github.com/user-attachments/assets/0fb28535-8f00-415e-992c-a2d472fe58f8" />
-<img width="1043" height="747" alt="5" src="https://github.com/user-attachments/assets/46f9d7e9-16dc-42b6-991b-f99b12da7ecb" />
-<img width="1069" height="763" alt="6" src="https://github.com/user-attachments/assets/5ca7eb8c-223e-494f-9f6a-df78250c7685" />
-<img width="1069" height="763" alt="7" src="https://github.com/user-attachments/assets/22149649-305c-42f9-a0e4-752ff971da4e" />
-<img width="1090" height="829" alt="8" src="https://github.com/user-attachments/assets/5a0c2736-dd08-45a0-b4ea-649df156846e" />
+<img width="1146" height="829" alt="1" src="https://github.com/user-attachments/assets/895ae4c0-060c-47ed-be71-980a3d3f5ed5" />
+<img width="1146" height="829" alt="2" src="https://github.com/user-attachments/assets/6fe47665-d9ed-4885-9842-083bc552eadc" />
+<img width="1146" height="829" alt="3" src="https://github.com/user-attachments/assets/e981e4af-52dd-4339-a5e0-38f4b8aed79a" />
+<img width="1146" height="829" alt="4" src="https://github.com/user-attachments/assets/9160ff66-881e-44a0-a602-af167acc146a" />
+<img width="1146" height="829" alt="5" src="https://github.com/user-attachments/assets/be114911-e034-4b47-b86f-c25b8174ca87" />
+<img width="1146" height="829" alt="6" src="https://github.com/user-attachments/assets/0d4309f5-30a6-42e1-991e-5b68e0e31a8a" />
+<img width="1146" height="829" alt="7" src="https://github.com/user-attachments/assets/18e624d1-fff5-487f-941b-0f9799411149" />
+<img width="1146" height="829" alt="8" src="https://github.com/user-attachments/assets/fc84dd4b-2f23-448c-bd8e-142db5d8a532" />
+<img width="1146" height="829" alt="9" src="https://github.com/user-attachments/assets/150157ec-3d9f-4a16-b133-1ed9bf7efa9e" />
 
-https://github.com/user-attachments/assets/031f683f-5628-4a40-aef4-98ed4a6cef47
+https://github.com/user-attachments/assets/54a713fa-0475-4719-992b-6ab1d637a216
 
 ### **🚀 Menu do Sistema** 
 ---
-<img width="512" height="512" alt="novalogoarchupdatefullv39" src="https://github.com/user-attachments/assets/95b947d3-da51-4098-b1db-477ec0165bb0" />
+
+<img width="1024" height="1024" alt="arch nova" src="https://github.com/user-attachments/assets/b0a2a8aa-84dc-4349-ac36-c0c29cbd7dc2" />
 
 ---
 ### **📁 Localização dos arquivos de Logs: /home/$USER/. (arquivo oculto) (~/.logs_arch_update_full/ & ~/.logs_sentinel_check/)**
